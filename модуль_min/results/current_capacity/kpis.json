@@ -1,0 +1,14 @@
+{
+  "total_cost": 47006935.24650396,
+  "total_expected_demand": 56851.638243845984,
+  "total_backorder": 86.13802899999999,
+  "total_new_backorder": 78.93286529999999,
+  "end_backorder": 0.0,
+  "service_level": 0.9986115991071103,
+  "fill_rate": 0.9986115991071103,
+  "capacity_utilization": 0.11829157260893626,
+  "max_line_utilization": 1.0000000231751216,
+  "avg_utilization_used_lines": 0.2179773051227186,
+  "max_storage_used": 54414.79858295066,
+  "storage_utilization": 0.9069133097158443
+}

@@ -1,0 +1,112 @@
+D:\PROJECTs\MY\OptimizationProject\.venv\Scripts\python.exe D:\PROJECTs\MY\OptimizationProject\модуль_min\main.py
+============================================================
+[MAIN] Старт модуль_min
+[MAIN] data_dir=D:\PROJECTs\MY\OptimizationProject\модуль_min\data
+[MAIN] results_dir=D:\PROJECTs\MY\OptimizationProject\модуль_min\results
+============================================================
+[DATA] Завантаження CSV з: D:\PROJECTs\MY\OptimizationProject\модуль_min\data
+[DATA] Розміри таблиць: products=120, components=340, lines=138, line_products=301, bom=520, sales_history=11440
+[DATA] Завантажено сутності: products=120, components=340, lines=138, bom_products=120, sales_rows=11440
+[MAIN] Параметри: planning_horizon=8, service_level_target=0.95, total_storage_capacity=60000.0
+[FORECAST] Старт прогнозування: products=120, horizon=8, auto_select=True
+[FORECAST] Прогрес: 1/120 (product_id=A_P001)
+[FORECAST] Прогрес: 12/120 (product_id=A_P012)
+[FORECAST] Прогрес: 24/120 (product_id=B_P004)
+[FORECAST] Прогрес: 36/120 (product_id=B_P016)
+[FORECAST] Прогрес: 48/120 (product_id=B_P028)
+[FORECAST] Прогрес: 60/120 (product_id=B_P040)
+[FORECAST] Прогрес: 72/120 (product_id=B_P052)
+[FORECAST] Прогрес: 84/120 (product_id=B_P064)
+[FORECAST] Прогрес: 96/120 (product_id=B_P076)
+[FORECAST] Прогрес: 108/120 (product_id=B_P088)
+[FORECAST] Прогрес: 120/120 (product_id=B_P100)
+[FORECAST] Готово: forecasts=960
+[MAIN] Побудова та розв'язання MILP
+[MILP] build_model: старт products=120, components=340, lines=138, periods=8
+[MILP] Після створення змінних (внутрішні словники): production=2408, procurement=2720, inv_products=960, inv_components=2720, backorder=960, setup=2408, changeover=2107
+[MILP] build_model: готово vars=14283, constraints=13299
+[MILP][DIAG][PRE] Параметри: service_level_target=0.9500, planning_horizon=8, storage_capacity=60,000.00
+[MILP][DIAG][PRE] Продукти: count=120, stockout_penalty[min/avg/max]=(342.69/2713.88/8087.43), holding_cost[min/avg/max]=(1.42/11.71/19.89), initial_inventory[min/avg/max]=(201.84/324.46/442.50), volume[min/avg/max]=(0.23/1.48/4.73), initial_volume_total=57,326.70
+[MILP][DIAG][PRE] Компоненти: count=340, procurement_cost[min/avg/max]=(5.23/61.36/119.73), holding_cost[min/avg/max]=(0.50/2.80/5.00), initial_inventory[min/avg/max]=(0.90/117.35/249.71), volume[min/avg/max]=(0.02/0.30/1.89), initial_volume_total=9,862.75
+[MILP][DIAG][PRE] Лінії: count=138, capacity_per_period_total=54,416.02, max_setups_per_horizon=1104 (<= 1 продукт/лінія/період)
+[MILP][DIAG][PRE] Сумісності line_products: lines_per_product[min/avg/max]=(2/2.51/6), examples=[A_P001:2, A_P002:2, A_P003:2, A_P004:2, A_P005:2, A_P006:2, A_P007:2, A_P008:2, A_P009:3, A_P010:3]
+[MILP][DIAG][PRE] not_producible: count=0
+[MILP][DIAG][PRE] Перевірка SS для not_producible: ок (немає випадків safety_stock > initial_inventory)
+[MILP][DIAG][PRE] Safety stock (LB): total_max_ss_units=13136.97, total_max_ss_volume=18351.99, storage_capacity=60000.00, ratio=0.3059, examples=[A_P001(max_ss=16.55, vol=2.19), A_P002(max_ss=15.35, vol=1.20), A_P003(max_ss=205.37, vol=3.21), A_P004(max_ss=158.17, vol=4.25), A_P005(max_ss=71.38, vol=1.87), A_P006(max_ss=49.73, vol=3.25), A_P007(max_ss=101.90, vol=2.55), A_P008(max_ss=52.54, vol=3.17), A_P009(max_ss=19.97, vol=0.79), A_P010(max_ss=49.36, vol=1.87)]
+[MILP][DIAG][PRE] Safety stock -> production (LB): required_units_lb=447.51, required_hours_lb=543.47, capacity_horizon=435328.16, ratio=0.0012, examples=[B_P017(need=82.58, min_pt=0.70h/u), B_P023(need=22.75, min_pt=0.94h/u), B_P030(need=65.14, min_pt=1.86h/u), B_P031(need=2.17, min_pt=1.23h/u), B_P034(need=115.29, min_pt=0.68h/u), B_P078(need=115.99, min_pt=1.75h/u), B_P079(need=43.59, min_pt=1.37h/u)]
+[MILP][DIAG][PRE] Потужності (LB): worst_period=t1, required_hours_lb/capacity=0.1418, capacity_per_period=54416.02
+[MILP][DIAG][PRE] BOM: покриття компонентів (скільки продуктів споживає компонент): nonzero_components=273, top10=[B_C263:6, B_C168:6, A_C036:6, B_C227:5, B_C082:5, A_C013:5, B_C298:4, B_C274:4, B_C243:4, B_C238:4]
+============================================0000=============================================
+[OPT-ITER 0000] [MAIN][CURRENT]: solve(capacity=60,000.00) -> запуск solver
+[MILP] solve: старт solver=CBC, time_limit=600, mip_gap=0.05
+[MILP] solve: vars=14283, constraints=13299
+[MILP] solve: статус=optimal, solve_time=151.60s
+[MILP] solve: витягнуто рішення production_plans=410, procurement_plans=1118, inventory_states=3680, backorders=6
+[MILP][DIAG] Backorder: total_qty=86.14, penalty_cost≈220,853.86
+[MILP][DIAG] Backorder (alt): total_new_backorder=78.93, end_backorder=0.00, fill_rate≈0.9986
+[MILP][DIAG] Objective breakdown: total≈47,006,935.25, backorder≈220,853.86, procurement≈44,141,536.52, hold_products≈2,268,167.96, hold_components≈342,601.86, changeover≈33,775.04
+[MILP][DIAG] Виробництво: всі товари можуть вироблятись хоча б однією лінією
+[MILP][DIAG] Потужності: максимальне завантаження лінії util=1.0000 (line=B_L8, period=7, used=331.50, cap=331.50)
+[MILP][DIAG] Потужності: топ-5 найзавантаженіших (util, line, period, used, cap):
+[MILP][DIAG] - 1.0000	B_L8	7	used=331.50	cap=331.50
+[MILP][DIAG] - 1.0000	B_L8	5	used=331.50	cap=331.50
+[MILP][DIAG] - 1.0000	B_L8	4	used=331.50	cap=331.50
+[MILP][DIAG] - 1.0000	B_L7	3	used=438.00	cap=438.00
+[MILP][DIAG] - 1.0000	B_L5	6	used=404.59	cap=404.59
+[MILP][DIAG] Склад: max_used=54,414.80, capacity=60,000.00, utilization=0.9069
+[MILP][DIAG] Закупівлі: топ-10 компонентів (cost, qty, comp_id, unit_cost):
+[MILP][DIAG] - 1,566,483.92	qty=14,686.15	B_C206	unit_cost=106.66
+[MILP][DIAG] - 1,088,349.13	qty=11,464.57	B_C029	unit_cost=94.93
+[MILP][DIAG] - 1,086,945.79	qty=11,057.52	B_C278	unit_cost=98.30
+[MILP][DIAG] - 977,255.51	qty=15,840.07	B_C184	unit_cost=61.70
+[MILP][DIAG] - 968,908.01	qty=8,376.57	B_C289	unit_cost=115.67
+[MILP][DIAG] - 965,938.92	qty=8,839.04	B_C070	unit_cost=109.28
+[MILP][DIAG] - 916,171.46	qty=10,976.92	B_C145	unit_cost=83.46
+[MILP][DIAG] - 804,926.61	qty=10,686.57	B_C090	unit_cost=75.32
+[MILP][DIAG] - 752,849.20	qty=11,424.39	B_C077	unit_cost=65.90
+[MILP][DIAG] - 730,429.39	qty=10,009.94	B_C020	unit_cost=72.97
+[MILP][DIAG] Компоненти: top-10 потенційно вузьких (min_inv, total_consumption, comp_id):
+[MILP][DIAG] - min_inv=0.00	cons=16,813.41	B_C174
+[MILP][DIAG] - min_inv=0.00	cons=16,616.45	B_C088
+[MILP][DIAG] - min_inv=0.00	cons=15,959.09	B_C184
+[MILP][DIAG] - min_inv=0.00	cons=14,779.42	B_C206
+[MILP][DIAG] - min_inv=0.00	cons=11,636.48	B_C029
+[MILP][DIAG] - min_inv=0.00	cons=11,507.66	B_C077
+[MILP][DIAG] - min_inv=0.00	cons=11,337.91	B_C164
+[MILP][DIAG] - min_inv=0.00	cons=11,124.02	B_C278
+[MILP][DIAG] - min_inv=0.00	cons=11,045.71	B_C145
+[MILP][DIAG] - min_inv=0.00	cons=10,718.07	B_C090
+[MILP][DIAG] Топ-10 товарів за backorder (qty, product_id, penalty, penalty_cost):
+[MILP][DIAG] - 54.09	B_P017	demand=603.18	bo/demand=0.0897	penalty=2,468.18	cost≈133,508.16
+[MILP][DIAG] - 25.11	B_P030	demand=1,119.77	bo/demand=0.0224	penalty=2,372.22	cost≈59,555.45
+[MILP][DIAG] - 6.94	B_P032	demand=538.57	bo/demand=0.0129	penalty=4,003.83	cost≈27,790.25
+[MILP][DIAG] Top-backorder: виробництво/сумісності/ключові компоненти BOM:
+[MILP][DIAG] - B_P017: bo=54.09, demand=603.18, produced=685.76, compat_lines=3, min_pt=0.6980865052375076, min_batch=0.0
+[MILP][DIAG]   BOM-unit-cost: bom_unit_cost=1,234.09, penalty=2,468.18, penalty/bom_unit_cost=2.0000
+[MILP][DIAG]   BOM-comp: B_C263 qty_per_unit=5.1895, proc_total=9,758.28, min_inv=0.00, unit_cost=44.58
+[MILP][DIAG]   BOM-comp: B_C220 qty_per_unit=4.5125, proc_total=3,847.84, min_inv=0.00, unit_cost=109.33
+[MILP][DIAG]   BOM-comp: B_C117 qty_per_unit=3.3192, proc_total=2,236.09, min_inv=0.00, unit_cost=28.18
+[MILP][DIAG]   BOM-comp: B_C162 qty_per_unit=2.5295, proc_total=2,025.32, min_inv=0.00, unit_cost=85.48
+[MILP][DIAG]   BOM-comp: B_C238 qty_per_unit=1.7521, proc_total=1,524.23, min_inv=0.00, unit_cost=28.58
+[MILP][DIAG] - B_P030: bo=25.11, demand=1,119.77, produced=1,184.91, compat_lines=3, min_pt=1.8592215560554604, min_batch=0.0
+[MILP][DIAG]   BOM-unit-cost: bom_unit_cost=1,186.11, penalty=2,372.22, penalty/bom_unit_cost=2.0000
+[MILP][DIAG]   BOM-comp: B_C174 qty_per_unit=9.3862, proc_total=16,791.91, min_inv=0.00, unit_cost=23.08
+[MILP][DIAG]   BOM-comp: B_C077 qty_per_unit=9.3047, proc_total=11,424.39, min_inv=0.00, unit_cost=65.90
+[MILP][DIAG]   BOM-comp: B_C166 qty_per_unit=7.8536, proc_total=9,118.56, min_inv=0.00, unit_cost=45.37
+[MILP][DIAG] - B_P032: bo=6.94, demand=538.57, produced=343.55, compat_lines=2, min_pt=1.1133390335037074, min_batch=0.0
+[MILP][DIAG]   BOM-unit-cost: bom_unit_cost=2,001.91, penalty=4,003.83, penalty/bom_unit_cost=2.0000
+[MILP][DIAG]   BOM-comp: B_C106 qty_per_unit=7.7311, proc_total=2,557.35, min_inv=0.00, unit_cost=107.63
+[MILP][DIAG]   BOM-comp: B_C292 qty_per_unit=4.1932, proc_total=1,219.69, min_inv=0.00, unit_cost=117.80
+[MILP][DIAG]   BOM-comp: B_C033 qty_per_unit=3.9754, proc_total=2,533.77, min_inv=0.00, unit_cost=53.18
+[MILP][DIAG]   BOM-comp: B_C029 qty_per_unit=3.5253, proc_total=11,464.57, min_inv=0.00, unit_cost=94.93
+[MILP][DIAG]   BOM-comp: B_C063 qty_per_unit=2.3179, proc_total=683.00, min_inv=0.00, unit_cost=32.22
+[MAIN] Розрахунок KPI
+[MAIN] Експорт завершено
+============================================================
+[SUMMARY] Поточна місткість складу: 60,000.00
+[SUMMARY] Статус: optimal
+[SUMMARY] Service level: 0.9986115991071103
+[SUMMARY] Результати (поточна місткість): D:\PROJECTs\MY\OptimizationProject\модуль_min\results\current_capacity
+============================================================
+
+Process finished with exit code 0

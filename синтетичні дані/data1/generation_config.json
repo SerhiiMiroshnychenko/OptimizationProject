@@ -1,0 +1,17 @@
+{
+  "n_products": 20,
+  "n_components": 40,
+  "n_lines": 3,
+  "planning_horizon": 8,
+  "history_periods": 52,
+  "components_per_product": [
+    3,
+    6
+  ],
+  "products_per_line": [
+    5,
+    10
+  ],
+  "random_seed": 42,
+  "generated_at": "2026-02-06T17:47:45.688481"
+}

@@ -1,0 +1,14 @@
+{
+  "source_a": "D:\\PROJECTs\\MY\\OptimizationProject\\синтетичні дані\\data1",
+  "source_b": "D:\\PROJECTs\\MY\\OptimizationProject\\синтетичні дані\\data2",
+  "prefix_a": "A_",
+  "prefix_b": "B_",
+  "rows": {
+    "products": 120,
+    "components": 340,
+    "production_lines": 138,
+    "line_products": 301,
+    "bom": 520,
+    "sales_history": 11440
+  }
+}

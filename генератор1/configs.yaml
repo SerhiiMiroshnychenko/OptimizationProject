@@ -1,0 +1,166 @@
+# Конфігурації для генератора синтетичних даних
+# Можна використовувати для швидкого переключення між сценаріями
+
+# ==============================================================================
+# МАЛИЙ ТЕСТ (для швидкої розробки)
+# ==============================================================================
+small_test:
+  n_products: 5
+  n_components: 10
+  n_lines: 2
+  planning_horizon: 4
+  history_periods: 13
+  components_per_product: [2, 4]
+  products_per_line: [3, 5]
+  random_seed: 100
+  output_dir: "./data_small"
+  description: "Малий набір для швидкого тестування (до 1 сек)"
+
+# ==============================================================================
+# БАЗОВИЙ (за замовчуванням)
+# ==============================================================================
+basic:
+  n_products: 20
+  n_components: 40
+  n_lines: 3
+  planning_horizon: 8
+  history_periods: 26
+  components_per_product: [3, 6]
+  products_per_line: [5, 10]
+  random_seed: 42
+  output_dir: "./data"
+  description: "Базова конфігурація для стандартного тестування"
+
+# ==============================================================================
+# РЕАЛІСТИЧНИЙ (середнє підприємство)
+# ==============================================================================
+realistic:
+  n_products: 50
+  n_components: 120
+  n_lines: 8
+  planning_horizon: 12
+  history_periods: 52
+  components_per_product: [3, 8]
+  products_per_line: [6, 12]
+  random_seed: 2024
+  output_dir: "./data_realistic"
+  description: "Реалістичний набір для середнього підприємства"
+
+# ==============================================================================
+# ВЕЛИКИЙ (велике підприємство)
+# ==============================================================================
+large:
+  n_products: 100
+  n_components: 300
+  n_lines: 15
+  planning_horizon: 16
+  history_periods: 104
+  components_per_product: [2, 10]
+  products_per_line: [8, 15]
+  random_seed: 999
+  output_dir: "./data_large"
+  description: "Великий набір для стрес-тестування"
+
+# ==============================================================================
+# СЦЕНАРІЇ ДЛЯ ПОРІВНЯННЯ
+# ==============================================================================
+scenario_optimistic:
+  n_products: 30
+  n_components: 60
+  n_lines: 6
+  planning_horizon: 8
+  history_periods: 26
+  components_per_product: [3, 6]
+  products_per_line: [5, 10]
+  random_seed: 10  # Оптимістичний seed
+  output_dir: "./data_optimistic"
+  description: "Оптимістичний сценарій (менше складності)"
+
+scenario_pessimistic:
+  n_products: 30
+  n_components: 60
+  n_lines: 6
+  planning_horizon: 8
+  history_periods: 26
+  components_per_product: [5, 9]  # Більше компонентів
+  products_per_line: [3, 6]       # Менше гнучкості
+  random_seed: 99  # Песимістичний seed
+  output_dir: "./data_pessimistic"
+  description: "Песимістичний сценарій (більше складності)"
+
+# ==============================================================================
+# СПЕЦІАЛІЗОВАНІ КОНФІГУРАЦІЇ
+# ==============================================================================
+
+# Для тестування intermittent demand
+intermittent_focus:
+  n_products: 25
+  n_components: 50
+  n_lines: 4
+  planning_horizon: 8
+  history_periods: 52  # Довша історія для кращого прогнозування
+  components_per_product: [3, 6]
+  products_per_line: [5, 10]
+  random_seed: 777
+  output_dir: "./data_intermittent"
+  description: "Фокус на переривчастому попиті (52 періоди історії)"
+
+# Для тестування високої завантаженості
+high_utilization:
+  n_products: 40
+  n_components: 80
+  n_lines: 3  # Мало ліній = висока завантаженість
+  planning_horizon: 8
+  history_periods: 26
+  components_per_product: [4, 7]
+  products_per_line: [12, 15]  # Багато продуктів на лінію
+  random_seed: 555
+  output_dir: "./data_high_util"
+  description: "Висока завантаженість (мало ліній, багато продуктів)"
+
+# Для тестування складних BOM
+complex_bom:
+  n_products: 20
+  n_components: 100  # Багато компонентів
+  n_lines: 4
+  planning_horizon: 8
+  history_periods: 26
+  components_per_product: [6, 10]  # Складні BOM
+  products_per_line: [5, 8]
+  random_seed: 333
+  output_dir: "./data_complex_bom"
+  description: "Складні BOM (багато компонентів на продукт)"
+
+# ==============================================================================
+# ВІДТВОРЮВАНІСТЬ (для CI/CD)
+# ==============================================================================
+ci_test:
+  n_products: 10
+  n_components: 20
+  n_lines: 2
+  planning_horizon: 4
+  history_periods: 13
+  components_per_product: [3, 5]
+  products_per_line: [4, 6]
+  random_seed: 12345  # Фіксований для reproducible tests
+  output_dir: "./data_ci"
+  description: "Конфігурація для CI/CD тестів (фіксований seed)"
+
+# ==============================================================================
+# ПРИМІТКИ ПО ВИКОРИСТАННЮ
+# ==============================================================================
+# 
+# Щоб використати конфігурацію у Python:
+# 
+# import yaml
+# from generate_synthetic_data import SyntheticDataGenerator
+# 
+# with open('configs.yaml') as f:
+#     configs = yaml.safe_load(f)
+# 
+# config = configs['realistic']  # або інша конфігурація
+# 
+# generator = SyntheticDataGenerator(**config)
+# generator.generate_all()
+#
+# ==============================================================================
