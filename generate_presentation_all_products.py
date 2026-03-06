@@ -68,42 +68,8 @@ def build_presentation_all_products():
 
     # ------------------ МОДИФІКАЦІЯ ГРАФІКІВ ------------------ #
 
-    # 1. KPI (перебудовуємо таблицю з 3 колонкою)
-    kpi_descriptions = {
-        "avg_utilization_used_lines": "Середнє завантаження ліній (лише активних)",
-        "capacity_utilization": "Відсоток використання всіх наявних потужностей",
-        "end_backorder": "Кінцевий обсяг непокритого попиту",
-        "fill_rate": "Рівень виконання замовлень без запізнень",
-        "max_line_utilization": "Завантаження найактивнішої лінії",
-        "max_storage_used": "Максимальний зайнятий об'єм складу",
-        "service_level": "Сервісний рівень (частка покритого попиту)",
-        "storage_utilization": "Відсоток використаного місця на складі",
-        "total_backorder": "Сумарна заборгованість",
-        "total_cost": "Загальна оптимізована вартість",
-        "total_expected_demand": "Загальний очікуваний попит",
-        "total_new_backorder": "Сума нових невиконаних замовлень"
-    }
-
-    df_kpi = pd.DataFrame([{"metric": str(k), "value": v} for k, v in kpis.items()]).sort_values("metric")
-
-    def _fmt(x):
-        if isinstance(x, (int, float)):
-            if abs(float(x)) >= 1000: return f"{float(x):,.2f}"
-            return f"{float(x):.6f}".rstrip("0").rstrip(".")
-        return str(x)
-
-    vals = [[], [], []]
-    for _, row in df_kpi.iterrows():
-        m = str(row["metric"])
-        vals[0].append(m)
-        vals[1].append(_fmt(row["value"]))
-        vals[2].append(kpi_descriptions.get(m, "-"))
-
-    fig_kpi = go.Figure(data=[go.Table(
-        header={"values": ["<b>Метрика</b>", "<b>Значення</b>", "<b>Короткий опис</b>"], "align": "left"},
-        cells={"values": vals, "align": "left"}
-    )])
-    fig_kpi.update_layout(margin=dict(l=10, r=10, t=10, b=10))
+    # 1. Залишаємо KPI таблицю в оригінальному 2-колонковому вигляді
+    fig_kpi.update_layout(title="", margin=dict(l=10, r=10, t=10, b=10))
 
     # 2. Запаси (округлення до цілого, забираємо title)
     for trace in fig_inv.data:
@@ -155,7 +121,7 @@ def build_presentation_all_products():
         include_plotlyjs=False, full_html=False
     )
 
-    kpi_desc = "<p style='margin:0'>Метрики дозволяють комплексно оцінювати ефективність роботи плану постачання.</p>"
+    kpi_desc = ""
 
     figs = [
         ("KPI (Ключові показники ефективності)", pio.to_html(fig_kpi, include_plotlyjs=False, full_html=False),
@@ -204,8 +170,8 @@ def build_presentation_all_products():
 
         slides_content.append(f'''
         <section>
-          <h2 style="font-size: 0.8em; margin-top: 1vh; margin-bottom: 2px;">{title}</h2>
-          <div style="font-size: 0.5em; line-height: 1.2; text-align: left; padding: 0 4%; color: #333; margin-bottom: 5px;">
+          <h2 style="font-size: 0.6em; margin-top: 1vh; margin-bottom: 2px;">{title}</h2>
+          <div style="font-size: 0.4em; line-height: 1.2; text-align: left; padding: 0 4%; color: #333; margin-bottom: 5px;">
             {explanation}
           </div>
           {html_div}
